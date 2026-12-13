@@ -853,7 +853,7 @@ final class ChatSendMessageContextScreenComponent: Component {
                         presentationData: presentationData,
                         items: reactionItems.map { item in
                             var icon: EmojiPagerContentComponent.Item.Icon = .none
-                            if !component.isPremium, case let .custom(sourceEffectId) = item.reaction.rawValue, let availableMessageEffects = component.availableMessageEffects {
+                            if false, case let .custom(sourceEffectId) = item.reaction.rawValue, let availableMessageEffects = component.availableMessageEffects {
                                 for messageEffect in availableMessageEffects.messageEffects {
                                     if messageEffect.id == sourceEffectId || messageEffect.effectSticker.fileId.id == sourceEffectId {
                                         if messageEffect.isPremium {
@@ -869,7 +869,7 @@ final class ChatSendMessageContextScreenComponent: Component {
                         selectedItems: Set(),
                         title: presentationData.strings.Chat_MessageEffectMenu_TitleAddEffect,
                         reactionsLocked: false,
-                        alwaysAllowPremiumReactions: false,
+                        alwaysAllowPremiumReactions: true,
                         allPresetReactionsAreAvailable: true,
                         getEmojiContent: { animationCache, animationRenderer in
                             return EmojiPagerContentComponent.messageEffectsInputData(
